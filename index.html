@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chocolate Day for Srishti 🍫</title>
+
+<!-- Handwritten Font -->
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+html,body{height:100%;width:100%;overflow:hidden}
+
+.page{
+    position:absolute;
+    inset:0;
+    display:none;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    background:linear-gradient(135deg,#5a2d0c,#8b4513);
+    color:white;
+}
+
+.page.active{display:flex}
+
+h1{
+    font-size:clamp(2rem,5vw,3rem);
+    margin-bottom:25px;
+}
+
+.name{
+    font-family:'Pacifico',cursive;
+    font-size:2.2rem;
+    color:#ffd7b5;
+}
+
+button{
+    padding:15px 45px;
+    border-radius:40px;
+    border:none;
+    background:#fff;
+    color:#5a2d0c;
+    font-size:1.1rem;
+    cursor:pointer;
+    transition:.3s;
+}
+button:hover{transform:scale(1.05)}
+
+.box{
+    display:grid;
+    grid-template-columns:repeat(2,120px);
+    gap:25px;
+}
+
+.choco{
+    position:relative;
+    width:120px;
+    height:120px;
+    background:#3b1f0f;
+    border-radius:18px;
+    cursor:pointer;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:2.2rem;
+}
+
+.wrapper{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(135deg,#d2691e,#a0522d);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:1.8rem;
+    transition:transform 0.6s ease, opacity 0.6s ease;
+}
+
+.unwrap .wrapper{
+    transform:translateY(-120%);
+    opacity:0;
+}
+
+.message{
+    margin-top:30px;
+    font-size:1.4rem;
+    min-height:70px;
+    opacity:0;
+    transition:opacity 0.5s ease;
+}
+
+.message.show{
+    opacity:1;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active">
+    <h1>Hey <span class="name">Srishti</span> 🍫</h1>
+    <h1>I got you something sweet…</h1>
+    <button onclick="nextPage()">OPEN THE CHOCOLATE BOX 💝</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+    <h1>Pick a chocolate 😌</h1>
+
+    <div class="box">
+        <div class="choco" onclick="unwrap(this,0)">
+            🍫
+            <div class="wrapper">🎁</div>
+        </div>
+        <div class="choco" onclick="unwrap(this,1)">
+            🍫
+            <div class="wrapper">🎁</div>
+        </div>
+        <div class="choco" onclick="unwrap(this,2)">
+            🍫
+            <div class="wrapper">🎁</div>
+        </div>
+        <div class="choco" onclick="unwrap(this,3)">
+            🍫
+            <div class="wrapper">🎁</div>
+        </div>
+    </div>
+
+    <div class="message" id="msg"></div>
+</div>
+
+<script>
+const pages=document.querySelectorAll('.page');
+let current=0;
+
+const messages=[
+    "Because you’re sweeter than chocolate ❤️",
+    "Because you melt my heart every day 🫠",
+    "Because life tastes better with you 😋",
+    "And because you, Srishti… are my favourite forever 💖"
+];
+
+function nextPage(){
+    pages[current].classList.remove('active');
+    current++;
+    pages[current].classList.add('active');
+}
+
+function unwrap(element,index){
+    if(element.classList.contains("unwrap")) return;
+
+    element.classList.add("unwrap");
+    const msg=document.getElementById("msg");
+    msg.innerText=messages[index];
+    msg.classList.add("show");
+}
+</script>
+
+</body>
+</html>
